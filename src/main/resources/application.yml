@@ -1,37 +1,67 @@
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 spring:
+  application:
+    name: uberhub-api-gateway
   cloud:
     gateway:
       server:
         webflux:
+          globalcors:
+            cors-configurations:
+              '[/**]':
+                allowedOrigins: "*"
+                allowedMethods:
+                  - GET
+                  - POST
+                  - PUT
+                  - PATCH
+                  - DELETE
+                  - OPTIONS
+                allowedHeaders: "*"
           routes:
-
+            # 1. Admin Service (Porta 8085)
             - id: uberhub-admin-service
-              uri: http://localhost:8085
+              uri: ${ADMIN_SERVICE_URL:https://uberhub-admin-service.onrender.com}
               predicates:
                 - Path=/uberhub-admin-service/**
+              filters:
+                - StripPrefix=1
 
-
-            - id: uberhub-mentorship-service
-              uri: http://localhost:8084
+            - id: uberhub-admin-direct
+              uri: ${ADMIN_SERVICE_URL:https://uberhub-admin-service.onrender.com}
               predicates:
-                - Path=/uberhub-mentorship-service/**
+                - Path=/api/v1/admin/**
 
-            - id: uberhub-matchmaking-service
-              uri: http://localhost:8083
+            # 2. Auth Service (Porta 8081)
+            - id: uberhub-auth-service
+              uri: ${AUTH_SERVICE_URL:https://uberhub-auth-service.onrender.com}
               predicates:
-                - Path=/uberhub-matchmaking-service/**
+                - Path=/uberhub-auth-service/**
+              filters:
+                - StripPrefix=1
 
+            # 3. Profile Service (Porta 8082)
             - id: uberhub-profile-service
-              uri: http://localhost:8082
+              uri: ${PROFILE_SERVICE_URL:http://localhost:8082}
               predicates:
                 - Path=/uberhub-profile-service/**
+              filters:
+                - StripPrefix=1
 
-            - id: uberhub-auth-service
-              uri: http://localhost:8081
+            # 4. Matchmaking Service (Porta 8083)
+            - id: uberhub-matchmaking-service
+              uri: ${MATCHMAKING_SERVICE_URL:http://localhost:8083}
               predicates:
-                - Path=?uberhub-auth-service/**
+                - Path=/uberhub-matchmaking-service/**
+              filters:
+                - StripPrefix=1
 
-          
+            # 5. Mentorship Service (Porta 8084)
+            - id: uberhub-mentorship-service
+              uri: ${MENTORSHIP_SERVICE_URL:http://localhost:8084}
+              predicates:
+                - Path=/uberhub-mentorship-service/**
+              filters:
+                - StripPrefix=1
