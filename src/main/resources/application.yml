@@ -50,9 +50,9 @@ spring:
               filters:
                 - StripPrefix=1
 
-            # 4. Matchmaking Service (Porta 8083)
+            # 4. Matchmaking Service (Porta 8083 - Azure)
             - id: uberhub-matchmaking-service
-              uri: ${MATCHMAKING_SERVICE_URL:http://localhost:8083}
+              uri: ${MATCHMAKING_SERVICE_URL:https://matchmaking-uberhub.northcentralus.cloudapp.azure.com}
               predicates:
                 - Path=/uberhub-matchmaking-service/**
               filters:
