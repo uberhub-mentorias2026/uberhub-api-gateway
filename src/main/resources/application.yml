@@ -44,7 +44,7 @@ spring:
 
             # 3. Profile Service (Porta 8082)
             - id: uberhub-profile-service
-              uri: ${PROFILE_SERVICE_URL:http://localhost:8082}
+              uri: ${PROFILE_SERVICE_URL:https://uberhub-profile-service.onrender.com}
               predicates:
                 - Path=/uberhub-profile-service/**
               filters:
@@ -57,6 +57,11 @@ spring:
                 - Path=/uberhub-matchmaking-service/**
               filters:
                 - StripPrefix=1
+
+            - id: uberhub-matchmaking-openapi
+              uri: ${MATCHMAKING_SERVICE_URL:https://matchmaking-uberhub.northcentralus.cloudapp.azure.com}
+              predicates:
+                - Path=/openapi.json
 
             # 5. Mentorship Service (Porta 8084)
             - id: uberhub-mentorship-service
