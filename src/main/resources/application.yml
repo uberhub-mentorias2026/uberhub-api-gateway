@@ -21,7 +21,7 @@ spring:
                   - OPTIONS
                 allowedHeaders: "*"
           routes:
-            # 1. Admin Service (Porta 8085)
+            # 1. Admin Service (Render)
             - id: uberhub-admin-service
               uri: ${ADMIN_SERVICE_URL:https://uberhub-admin-service.onrender.com}
               predicates:
@@ -29,12 +29,7 @@ spring:
               filters:
                 - StripPrefix=1
 
-            - id: uberhub-admin-direct
-              uri: ${ADMIN_SERVICE_URL:https://uberhub-admin-service.onrender.com}
-              predicates:
-                - Path=/api/v1/admin/**
-
-            # 2. Auth Service (Porta 8081)
+            # 2. Auth Service (Render)
             - id: uberhub-auth-service
               uri: ${AUTH_SERVICE_URL:https://uberhub-auth-service.onrender.com}
               predicates:
@@ -42,7 +37,7 @@ spring:
               filters:
                 - StripPrefix=1
 
-            # 3. Profile Service (Porta 8082)
+            # 3. Profile Service (Render)
             - id: uberhub-profile-service
               uri: ${PROFILE_SERVICE_URL:https://uberhub-profile-service.onrender.com}
               predicates:
@@ -50,7 +45,7 @@ spring:
               filters:
                 - StripPrefix=1
 
-            # 4. Matchmaking Service (Porta 8083 - Azure)
+            # 4. Matchmaking Service (Azure)
             - id: uberhub-matchmaking-service
               uri: ${MATCHMAKING_SERVICE_URL:https://matchmaking-uberhub.northcentralus.cloudapp.azure.com}
               predicates:
@@ -63,10 +58,16 @@ spring:
               predicates:
                 - Path=/openapi.json
 
-            # 5. Mentorship Service (Porta 8084)
+            # 5. Mentorship Service (Azure)
             - id: uberhub-mentorship-service
-              uri: ${MENTORSHIP_SERVICE_URL:http://localhost:8084}
+              uri: ${MENTORSHIP_SERVICE_URL:https://mentorship-uberhub.northcentralus.cloudapp.azure.com}
               predicates:
                 - Path=/uberhub-mentorship-service/**
               filters:
                 - StripPrefix=1
+
+            
+            - id: uberhub-mentorship-direct
+              uri: ${MENTORSHIP_SERVICE_URL:https://mentorship-uberhub.northcentralus.cloudapp.azure.com}
+              predicates:
+                - Path=/api/v1/mentorships/**,/api/v1/vouchers/**
